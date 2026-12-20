@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guía independiente para aprender a pagar la factura de energía de ESSA por PSE o en un punto autorizado. Este sitio no recibe pagos.">
+  <meta name="referrer" content="no-referrer">
+  <title>Cómo pagar tu factura de ESSA | Guía independiente</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --fondo: #f5f7fb;
+      --papel: #fff;
+      --tinta: #18223b;
+      --suave: #46536b;
+      --azul: #2848a5;
+      --borde: #d5deed;
+      --aviso: #fff1cd;
+      --aviso-tinta: #4d3100;
+      --radio: 1.25rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--fondo);
+      color: var(--tinta);
+      font: 1rem/1.65 system-ui, sans-serif;
+    }
+
+    a { color: var(--azul); text-underline-offset: .18em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid #a94000; outline-offset: 4px; }
+    h1, h2, h3, p { margin: 0; }
+    p + p { margin-top: .75rem; }
+    h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+    h1 { font-size: clamp(2.4rem, 6vw, 4.8rem); letter-spacing: -.055em; }
+    h2 { font-size: clamp(1.65rem, 4vw, 2.35rem); letter-spacing: -.03em; }
+    h3 { font-size: 1.15rem; }
+    ul, ol { margin: .85rem 0 0; padding-inline-start: 1.4rem; }
+    li + li { margin-top: .65rem; }
+
+    .ancho { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+    .salto {
+      position: absolute;
+      top: .5rem;
+      left: .5rem;
+      transform: translateY(-200%);
+      padding: .6rem 1rem;
+      border-radius: .5rem;
+      background: var(--papel);
+      z-index: 1;
+    }
+    .salto:focus { transform: none; }
+    .aviso {
+      padding-block: .9rem;
+      background: var(--aviso);
+      color: var(--aviso-tinta);
+      border-bottom: 1px solid #d9bb73;
+    }
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .25rem 1.2rem;
+      padding-block: .65rem;
+    }
+    .menu a { padding-block: .45rem; font-weight: 650; }
+    .portada { background: #eaf0ff; border-block: 1px solid var(--borde); }
+    .portada .ancho { padding-block: clamp(2.5rem, 7vw, 5rem); }
+    .etiqueta {
+      margin-bottom: .8rem;
+      color: var(--azul);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .entrada {
+      max-width: 57ch;
+      margin-top: 1.15rem;
+      color: var(--suave);
+      font-size: 1.12rem;
+    }
+    .acciones { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.4rem; }
+    .boton {
+      display: inline-block;
+      padding: .72rem 1.05rem;
+      border: 1px solid var(--azul);
+      border-radius: .7rem;
+      background: var(--azul);
+      color: #fff;
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .boton:hover { background: #1d357d; }
+    .secundario { background: var(--papel); color: var(--azul); }
+    .secundario:hover { background: #dce6ff; }
+
+    .contenido { display: grid; gap: 1.25rem; padding-block: 2rem 3rem; }
+    .panel {
+      padding: clamp(1.15rem, 3vw, 2rem);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      background: var(--papel);
+    }
+    section { scroll-margin-top: 1rem; }
+    h2 + p, h3 + p { margin-top: .65rem; }
+    .datos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+      gap: .75rem;
+      margin-top: 1rem;
+    }
+    .dato { padding: 1rem; border-radius: .8rem; background: var(--fondo); }
+    .dato p { color: var(--suave); }
+    .pasos { padding-inline-start: 1.6rem; }
+    .pasos li { padding: .75rem 0 .85rem .3rem; border-bottom: 1px solid var(--borde); }
+    .pasos li + li { margin-top: 0; }
+    .pasos li:last-child { border-bottom: 0; }
+    .pasos li::marker { font-weight: 800; color: var(--azul); }
+    .nota {
+      margin-block: .85rem 1rem;
+      padding: .85rem 1rem;
+      border-inline-start: 4px solid var(--azul);
+      background: #edf2ff;
+    }
+    details { border-bottom: 1px solid var(--borde); }
+    details:last-child { border-bottom: 0; }
+    summary { padding-block: .95rem; font-weight: 750; cursor: pointer; }
+    details p { padding-bottom: 1rem; color: var(--suave); }
+    footer { padding-block: 1.4rem 2rem; background: #eaf0ff; }
+    footer ul { margin-bottom: 1rem; }
+    @media print {
+      body { background: #fff; color: #000; }
+      .menu, .acciones, .salto, .volver { display: none; }
+      .portada .ancho { padding-block: 1rem; }
+      h1 { font-size: 2.4rem; }
+      .dato, li { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body id="inicio">
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <aside class="aviso" aria-label="Aviso de sitio no oficial">
+    <p class="ancho">
+      <strong>No somos el sitio oficial de ESSA.</strong>
+      No estamos afiliados a ESSA ni intentamos suplantar su identidad.
+      No recibimos pagos, no consultamos facturas ni solicitamos datos
+      personales o bancarios. Este sitio solo enseña cómo pagar una factura
+      por los canales oficiales o autorizados.
+    </p>
+  </aside>
+
+  <nav class="ancho menu" aria-label="Secciones de la guía">
+    <a href="#preparacion">Antes de pagar</a>
+    <a href="#pse">Pago por PSE</a>
+    <a href="#presencial">Pago presencial</a>
+    <a href="#preguntas">Preguntas frecuentes</a>
+  </nav>
+
+  <main id="contenido">
+    <header class="portada">
+      <div class="ancho">
+        <p class="etiqueta">Guía independiente · Colombia</p>
+        <h1>Cómo pagar tu factura de luz de ESSA</h1>
+        <p class="entrada">
+          Aprende a encontrar tu número de cuenta, revisar el saldo y
+          pagar la factura de la Electrificadora de Santander por PSE
+          o en un punto de recaudo autorizado.
+        </p>
+        <div class="acciones">
+          <a class="boton" href="#pse">Ver pasos para pagar por PSE</a>
+          <a class="boton secundario" href="#presencial">Ver cómo pagar en persona</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="ancho contenido">
+      <section class="panel" id="preparacion">
+        <h2>Antes de pagar, revisa tu factura</h2>
+        <p>Ten a mano una factura reciente y localiza estos tres datos:</p>
+        <div class="datos">
+          <div class="dato">
+            <h3>Número de cuenta</h3>
+            <p>Identifica tu servicio de energía. ESSA indica que está en la
+              parte superior izquierda de la factura y que, para el pago en
+              línea, se usa sin el dígito de verificación.</p>
+          </div>
+          <div class="dato">
+            <h3>Valor a pagar</h3>
+            <p>Revisa el total, no solo el cobro del mes. Si hiciste un abono
+              o pagaste después del vencimiento, consulta el saldo actualizado.</p>
+          </div>
+          <div class="dato">
+            <h3>Fecha de pago oportuno</h3>
+            <p>Comprueba el plazo indicado. Si ya pasó, revisa el saldo y
+              las opciones disponibles directamente con ESSA antes de pagar.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="pse">
+        <h2>Cómo pagar en línea por PSE</h2>
+        <p>PSE permite hacer el pago desde una entidad financiera habilitada.
+          Inicia siempre desde el portal oficial de ESSA.</p>
+
+        <ol class="pasos">
+          <li>
+            <h3>Entra al portal oficial</h3>
+            <p>Escribe <strong>www.essa.com.co</strong> en la barra del navegador.
+              Dentro del portal, busca la opción <strong>«Paga tu factura»</strong>.
+              Evita iniciar el pago desde anuncios o enlaces que te lleguen por mensajes.</p>
+          </li>
+          <li>
+            <h3>Ingresa el número de cuenta</h3>
+            <p>Usa el número que aparece en la factura, sin el dígito de verificación.
+              Antes de continuar, comprueba que la cuenta consultada y el valor
+              correspondan al servicio que quieres pagar.</p>
+          </li>
+          <li>
+            <h3>Selecciona PSE y tu entidad financiera</h3>
+            <p>Elige PSE entre las opciones que muestre el portal y selecciona tu
+              entidad financiera. Sigue las indicaciones del flujo oficial.
+              Si debes iniciar sesión en tu banco, hazlo solo en su sitio o aplicación.</p>
+          </li>
+          <li>
+            <h3>Autoriza el pago y revisa el resultado</h3>
+            <p>Verifica el valor antes de confirmarlo. Al terminar, revisa si el
+              resultado indica <strong>aprobado, pendiente o rechazado</strong>.
+              Si queda pendiente, no hagas otro intento sin verificar el estado.</p>
+          </li>
+          <li>
+            <h3>Guarda el comprobante</h3>
+            <p>Descarga o guarda el comprobante de pago. Si necesitas pedir ayuda,
+              ten a mano la referencia de la transacción, la fecha y el valor.
+              Nunca compartas contraseñas ni códigos de seguridad.</p>
+          </li>
+        </ol>
+
+        <p class="nota">Esta guía no tiene un formulario de pago. Solo puedes
+          iniciar el pago en línea al entrar al portal oficial de ESSA.</p>
+        <a href="https://www.essa.com.co/">Visitar el sitio oficial: www.essa.com.co</a>
+      </section>
+
+      <section class="panel" id="presencial">
+        <h2>Cómo pagar en un punto autorizado</h2>
+        <ol>
+          <li>Consulta la
+            <a href="https://www.essa.com.co/site/mi-factura/pago-y-puntos-de-pago">
+              lista oficial de opciones y puntos de pago de ESSA</a>.
+            Confirma que el establecimiento esté autorizado y revisa su horario.</li>
+          <li>Lleva la factura para que puedan leer el código de barras.
+            Si no la tienes, verifica si ese punto permite pagar solo con el
+            número de cuenta. No todos los puntos tienen esa opción.</li>
+          <li>Antes de entregar dinero, comprueba que la cuenta y el valor
+            que te indiquen coincidan con el servicio que quieres pagar.</li>
+          <li>Pide el recibo y revisa que el monto y la referencia sean correctos.
+            Consérvalo hasta comprobar que el pago se aplicó al saldo.</li>
+        </ol>
+      </section>
+
+      <section class="panel" id="seguridad">
+        <h2>Cómo evitar engaños al pagar</h2>
+        <ul>
+          <li>Escribe <strong>www.essa.com.co</strong> en el navegador en lugar
+            de abrir enlaces de SMS, WhatsApp o correos inesperados.</li>
+          <li>No transfieras a cuentas personales ni pagues por instrucciones
+            de alguien que te contacte por chat.</li>
+          <li>No compartas claves, códigos de un solo uso ni fotos de tu
+            tarjeta. Si el banco te pide un código, introdúcelo solo en el
+            canal oficial de tu banco; no se lo dictes a nadie.</li>
+          <li>Si te presionan con una amenaza de corte inmediato, verifica
+            tu saldo por tu cuenta en el portal de ESSA antes de actuar.</li>
+        </ul>
+      </section>
+
+      <section class="panel" id="preguntas">
+        <h2>Preguntas frecuentes</h2>
+
+        <details>
+          <summary>¿Qué hago si no tengo la factura a mano?</summary>
+          <p>Si conoces tu número de cuenta, puedes
+            <a href="https://www.essa.com.co/site/mi-factura/consulta-y-descarga-tu-factura/consulta-tu-factura">
+              consultar o descargar la factura en el portal oficial</a>.
+            Si tampoco tienes el número, búscalo en una factura anterior o
+            consulta con ESSA por un canal oficial.</p>
+        </details>
+
+        <details>
+          <summary>¿Qué pasa si la factura ya venció?</summary>
+          <p>Consulta el saldo actualizado antes de pagar. Si el portal no te
+            muestra una opción de pago, tienes un acuerdo vigente o el servicio
+            está suspendido, comunícate con ESSA para conocer qué aplica a tu cuenta.</p>
+        </details>
+
+        <details>
+          <summary>¿Qué hago si PSE muestra «pendiente»?</summary>
+          <p>Evita repetir el pago. Guarda la referencia si aparece y verifica
+            el estado con tu entidad financiera y con ESSA antes de intentarlo
+            otra vez.</p>
+        </details>
+
+        <details>
+          <summary>¿Y si el banco descontó el dinero pero el saldo no cambia?</summary>
+          <p>No pagues de nuevo sin revisar qué ocurrió. Consulta el estado de
+            la transacción con tu banco y contacta a ESSA con el comprobante,
+            la fecha, el monto y la referencia para que puedan verificarlo.</p>
+        </details>
+
+        <details>
+          <summary>¿Esta página puede recibir mi pago o validar un recibo?</summary>
+          <p>No. Esta guía tampoco puede consultar tu cuenta. Usa el portal
+            oficial o un punto autorizado.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="ancho">
+      <p><strong>Guía informativa independiente.</strong> ESSA puede
+        cambiar sus opciones de pago. Confirma siempre la información en
+        sus canales oficiales.</p>
+      <ul aria-label="Fuentes oficiales">
+        <li><a href="https://www.essa.com.co/">Portal oficial de ESSA</a></li>
+        <li><a href="https://www.essa.com.co/site/mi-factura/pago-y-puntos-de-pago">
+          Pago y puntos de recaudo autorizados</a></li>
+        <li><a href="https://www.essa.com.co/site/preguntas-frecuentes">
+          Preguntas frecuentes oficiales de ESSA</a></li>
+      </ul>
+      <a class="volver" href="#inicio">Volver arriba ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
